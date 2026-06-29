@@ -46,6 +46,7 @@ echo /postgresql-prometheus-adapter \
   --log.level=${log_level} \
   --log.format=${log_format} \
   --pg-partition=${pg_partition} \
+  --pg-partition-keep-days=${pg_partition_keep_days} \
   --pg-commit-secs=${pg_commit_secs} \
   --pg-commit-rows=${pg_commit_rows} \
   --pg-threads=${pg_threads} \
