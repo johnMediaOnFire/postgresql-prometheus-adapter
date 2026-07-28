@@ -33,7 +33,6 @@ import (
 	"syscall"
 	"time"
 
-
 	"github.com/crunchydata/postgresql-prometheus-adapter/pkg/postgresql"
 
 	"github.com/go-kit/kit/log"
@@ -178,6 +177,7 @@ func main() {
 
 	http.Handle("/write", timeHandler("write", write(logger, writer)))
 	http.Handle("/read", timeHandler("read", read(logger, reader)))
+	http.Handle("/healthcheck", health(reader))
 
 	level.Info(logger).Log("msg", "Starting up...")
 	level.Info(logger).Log("msg", "Listening", "addr", cfg.listenAddr)

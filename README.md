@@ -21,7 +21,7 @@ Any stupidity, mistakes, crappy coding are mine. Thanks to Crunchydata for doing
 
 PostgreSQL Prometheus Adapter supports:
 
-* PostgreSQL 16
+* PostgreSQL 16 (2026-07-28 - only one currently tested)
 * PostgreSQL 14
 * PostgreSQL 13
 * PostgreSQL 12
@@ -139,6 +139,10 @@ remote_write:
 remote_read:
     - url: "http://<ip address>:9201/read"
  ```
+
+## Healthcheck
+
+There's an =/healthcheck= endpoint on port 9201 that checks database connectivity. App will exit if it can't connect to the database on start.
 
 ## Maintainers
 
